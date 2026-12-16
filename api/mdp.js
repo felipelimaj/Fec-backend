@@ -42,6 +42,7 @@
 
 import MDP from '../mdp.js';
 import handlerLesoes, { sondaExplosivos } from '../lesoes.js';
+import handlerAquecimento from '../aquecimento.js';
 
 const CATAPULT_BASE = 'https://connect-us.catapultsports.com/api/v6';
 // ATENÇÃO ao `cs`: a Catapult manda `ts` em SEGUNDOS INTEIROS e o centésimo
@@ -143,6 +144,8 @@ export default async function handler(req, res) {
     //    Mora aqui porque o projeto está no limite de 12 funções da Vercel.
     if (req.query.lesoes === 'sonda') return await sondaExplosivos(req, res, token);
     if (req.query.lesoes) return await handlerLesoes(req, res, token);
+    // ── Modo aquecimento: base bruta do estudo Aquecimento × Jogo (../aquecimento.js)
+    if (req.query.aquecimento) return await handlerAquecimento(req, res, token);
 
     // ── Modo catálogo: procura um slug pelo nome, sem tocar em jogo nenhum ──
     if (catalogo) {
